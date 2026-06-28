@@ -1,0 +1,24 @@
+# kubectl apply -f ms-pedido-service.yaml
+#
+# Este Service expone dos puertos para demostrar que SERVER_PORT es una variable de configuración:
+#   - port 8082: puerto principal (SERVER_PORT=8082 en el secret)
+#   - port 9082: puerto alternativo (cambiar SERVER_PORT=9082 en el secret para usarlo)
+#
+# En ambos casos el tráfico va al containerPort activo según el secret aplicado.
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-pedido-service
+  namespace: ms-pedido-namespace
+spec:
+  type: LoadBalancer
+  ports:
+  - name: port-8082
+    port: 8082
+    targetPort: 8082
+  - name: port-9082
+    port: 9082
+    targetPort: 9082
+  selector:
+    app: ms-pedido
